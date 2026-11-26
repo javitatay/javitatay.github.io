@@ -263,16 +263,6 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 760px) {
-      .projects-accordion { flex-direction: column; overflow-y: auto; max-height: calc(100vh - 260px); }
-      .project-panel { flex: 0 0 58px; min-width: 0; }
-      .project-panel:is(:hover, :focus, :focus-within) { flex: 1 1 auto; }
-      .card-preview { flex: 0 0 58px; }
-      .project-panel:is(:hover, :focus, :focus-within) .card-preview { flex: 0 0 130px; }
-      .row-main, .project-panel:is(:hover, :focus, :focus-within) .row-main { padding: 10px 14px; }
-      header { padding: 24px 0 18px; }
-    }
-
     /* ── Preview: big thumbnail, dominant when collapsed, shrinks to a strip when expanded ── */
     .card-preview {
       flex: 1;
@@ -288,11 +278,17 @@
       flex: 0 0 68%;
     }
 
-    .card-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity 0.3s ease}
-    .card-preview .thumb-mini{padding:10px}
-    .card-preview .thumb-full{opacity:0;object-position:center}
-    .project-panel:is(:hover, :focus, :focus-within) .thumb-mini{opacity:0}
-    .project-panel:is(:hover, :focus, :focus-within) .thumb-full{opacity:1}
+    .card-preview .shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--focus, 50% 0%);
+      transition: object-position 0.45s cubic-bezier(0.22,1,0.36,1);
+    }
+    .project-panel:is(:hover, :focus, :focus-within) .shot { object-position: 50% 0%; }
+    @media (prefers-reduced-motion: reduce) { .card-preview .shot { transition: none; } }
 
     /* ── Card content ── */
     .card-icon {
@@ -430,6 +426,26 @@
     }
 
     footer a:hover { color: var(--accent); }
+
+    /* Móvil: sin acordeón; cada proyecto es una tarjeta completa con su captura */
+    @media (max-width: 760px) {
+      .projects-accordion { flex-direction: column; gap: 16px; }
+      .project-panel,
+      .project-panel:is(:hover, :focus, :focus-within) { flex: 0 0 auto; min-width: 0; }
+      .card-preview,
+      .project-panel:is(:hover, :focus, :focus-within) .card-preview { flex: 0 0 auto; aspect-ratio: 16 / 10; }
+      .card-preview .shot,
+      .project-panel:is(:hover, :focus, :focus-within) .shot { object-position: 50% 0%; }
+      .row-main,
+      .project-panel:is(:hover, :focus, :focus-within) .row-main { flex: 0 0 auto; justify-content: flex-start; gap: 8px; padding: 14px 16px 4px; }
+      .project-panel .card-title { font-size: 1rem; white-space: normal; }
+      .project-panel .card-desc,
+      .project-panel .tags,
+      .project-panel .card-links { opacity: 1; max-height: none; pointer-events: auto; }
+      .card-links { padding: 8px 16px 16px; }
+      header { padding: 24px 0 18px; }
+    }
+
   </style>
 </head>
 <body>
@@ -491,9 +507,8 @@
 
     <!-- AVV Lab -->
     <div class="project-panel" role="group" tabindex="0" aria-label="AVV Lab – ver proyecto" data-href="https://javitatay.github.io/AVV/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/avv-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/avv.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 72% 20%">
+        <img class="shot" src="assets/capturas/avv.webp" alt="Captura de AVV Lab" width="1600" height="1000">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -522,9 +537,8 @@
 
     <!-- VectorSlice -->
     <div class="project-panel" role="group" tabindex="0" aria-label="VectorSlice – ver proyecto" data-href="https://javitatay.github.io/VectorSlice/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/vectorslice-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/vectorslice.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 50% 30%">
+        <img class="shot" src="assets/capturas/vectorslice.webp" alt="Captura de VectorSlice" width="1600" height="1000">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -556,9 +570,8 @@
 
     <!-- Tarimeo -->
     <div class="project-panel" role="group" tabindex="0" aria-label="Tarimeo – ver proyecto" data-href="https://javitatay.github.io/Tarimeo/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/tarimeo-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/tarimeo.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 62% 40%">
+        <img class="shot" src="assets/capturas/tarimeo.webp" alt="Captura de Tarimeo" width="1600" height="1000" loading="lazy">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -588,9 +601,8 @@
 
     <!-- MoodleExtractor -->
     <div class="project-panel" role="group" tabindex="0" aria-label="MoodleExtractor – ver proyecto" data-href="https://javitatay.github.io/MoodleExtractor/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/moodleextractor-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/moodleextractor.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 50% 25%">
+        <img class="shot" src="assets/capturas/moodleextractor.webp" alt="Captura de MoodleExtractor" width="1600" height="1000" loading="lazy">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -619,9 +631,8 @@
 
     <!-- RFTDT -->
     <div class="project-panel" role="group" tabindex="0" aria-label="RF · TDT España – ver proyecto" data-href="https://javitatay.github.io/RFTDT/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/rftdt-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/rftdt.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 30% 50%">
+        <img class="shot" src="assets/capturas/rftdt.webp" alt="Captura de RF · TDT España" width="1600" height="1000" loading="lazy">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -650,9 +661,8 @@
 
     <!-- QLab Scripts -->
     <div class="project-panel" role="group" tabindex="0" aria-label="QLab Scripts · Live Events – ver proyecto" data-href="https://javitatay.github.io/QLab-Scripts-Live-Events/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/qlab-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/qlab.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 18% 40%">
+        <img class="shot" src="assets/capturas/qlab.webp" alt="Captura de QLab Scripts" width="1600" height="1000" loading="lazy">
       </div>
       <div class="row-main">
         <div class="row-head">
@@ -680,9 +690,8 @@
 
     <!-- Tatimer -->
     <div class="project-panel" role="group" tabindex="0" aria-label="Tatimer – ver proyecto" data-href="https://javitatay.github.io/Tatimer/">
-      <div class="card-preview">
-        <img class="thumb-mini" src="assets/banners/tatimer-thumb.png" alt="" width="600" height="600">
-        <img class="thumb-full" src="assets/banners/tatimer.png" alt="" width="2400" height="600" loading="lazy">
+      <div class="card-preview" style="--focus: 50% 40%">
+        <img class="shot" src="assets/capturas/tatimer.webp" alt="Captura de Tatimer" width="1600" height="1000" loading="lazy">
       </div>
       <div class="row-main">
         <div class="row-head">
