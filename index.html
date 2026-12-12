@@ -458,6 +458,14 @@
       header { padding: 24px 0 18px; }
     }
 
+
+    /* ── Pantallas táctiles: zona de toque de al menos 44 px ── */
+    @media (pointer: coarse) {
+      .header-links { row-gap: 0; }
+      .header-links a { min-height: 44px; }
+      .card-link, footer a { position: relative; }
+      .card-link::after, footer a::after { content: ""; position: absolute; inset: -15px -6px; }
+    }
   </style>
 </head>
 <body>
